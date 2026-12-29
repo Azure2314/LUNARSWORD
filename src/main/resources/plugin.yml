@@ -1,0 +1,14 @@
+name: LunarSword
+version: 1.0.0
+main: com.adcsmp.lunarsword.LunarSwordPlugin
+api-version: '1.21'
+author: ADC SMP
+description: The New Year's Lunar Sword.
+commands:
+  lunarsword:
+    description: Lunar Sword admin command
+    usage: /lunarsword give <player>
+    permission: lunarsword.admin
+permissions:
+  lunarsword.admin:
+    default: op
