@@ -3,14 +3,15 @@ package com.adcsmp.lunarsword;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.*;
-import org.bukkit.attribute.Attribute;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.Registry;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.*;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.ItemDespawnEvent;
 import org.bukkit.event.inventory.*;
 import org.bukkit.event.player.*;
@@ -99,7 +100,7 @@ public final class LunarSwordPlugin extends JavaPlugin implements Listener {
         meta.getPersistentDataContainer().set(swordKey, PersistentDataType.BYTE, (byte) 1);
         meta.setUnbreakable(false);
         item.setItemMeta(meta);
-        for (Enchantment enchantment : Enchantment.values()) {
+        for (Enchantment enchantment : Registry.ENCHANTMENT) {
             if (enchantment == Enchantment.FIRE_ASPECT) continue;
             int level = enchantment.getMaxLevel();
             if (level > 0 && item.getType().getMaxDurability() > 0 && enchantment.canEnchantItem(item)) {
@@ -118,7 +119,7 @@ public final class LunarSwordPlugin extends JavaPlugin implements Listener {
     private void registerRecipe() {
         Bukkit.removeRecipe(recipeKey);
         ShapedRecipe recipe = new ShapedRecipe(recipeKey, createSword());
-        recipe.shape("CAC", "SDS", " E ");
+        recipe.shape("CAC", "CDC", "AES");
         recipe.setIngredient('C', Material.COPPER_INGOT);
         recipe.setIngredient('A', Material.AMETHYST_SHARD);
         recipe.setIngredient('S', Material.ECHO_SHARD);
@@ -146,6 +147,7 @@ public final class LunarSwordPlugin extends JavaPlugin implements Listener {
             saveSwordState();
         }
         if (isLunarSword(event.getCurrentItem()) || isLunarSword(event.getCursor())) {
+            if (event.isShiftClick()) { event.setCancelled(true); return; }
             Inventory clicked = event.getClickedInventory();
             if (clicked != null && clicked != event.getWhoClicked().getInventory()
                     && clicked.getType() != InventoryType.CRAFTING) {
